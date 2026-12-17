@@ -10,7 +10,9 @@ export const Route = createFileRoute("/$category/$tool")({
   },
   head: ({ loaderData }) => {
     const t = loaderData?.tool;
-    const title = t ? `${t.name} — Ion Tools` : "Tool unavailable — Ion Tools";
+    const title = t?.slug === "swift"
+      ? `${t.name} — MS Tools Library`
+      : t ? `${t.name} — Ion Tools` : "Tool unavailable — Ion Tools";
     const desc = t?.summary ?? "Browser-based mass spectrometry tools.";
     return {
       meta: [
@@ -18,6 +20,10 @@ export const Route = createFileRoute("/$category/$tool")({
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
+        ...(t?.slug === "swift" ? [
+          { property: "og:type", content: "article" },
+          { name: "twitter:card", content: "summary" },
+        ] : []),
         ...(t ? [] : [{ name: "robots", content: "noindex" }]),
       ],
     };

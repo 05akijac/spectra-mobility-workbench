@@ -19,6 +19,7 @@ export type ToolInfo = {
 // Add a line here to list a new tool in the menus and on the home page.
 export const TOOLS: ToolInfo[] = [
   { slug: "qmf-rf-dc", category: "mass-spec", name: "QMF RF/DC Calculator", summary: "RF and DC voltages for a quadrupole mass filter from the Mathieu stability diagram.", status: "available" },
+  { slug: "swift", category: "mass-spec", name: "Stored Waveform Inverse Fourier Transform", summary: "SWIFT: mathematical foundations, ion-trap physics and a hypothetical isolation experiment.", status: "available" },
   { slug: "rf-resonant-circuit", category: "mass-spec", name: "RF Resonant Circuit", summary: "Pending...", status: "available", pending: true },
   { slug: "ion-kinetic-energy", category: "mass-spec", name: "Ion Kinetic Energy", summary: "Kinetic energy, velocity and flight time of an accelerated ion.", status: "available" },
   { slug: "pressure-converter", category: "mass-spec", name: "Vacuum Pressure Unit Converter", summary: "Convert between Pa, mbar, bar, Torr, atm and psi.", status: "available" },
