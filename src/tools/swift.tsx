@@ -1,10 +1,73 @@
 import { Section, TeX } from "@/components/ToolKit";
 
-// A fixed, text-only article. Edit the prose and equations directly here.
+import diagram1 from "@/assets/swift/image1.png.asset.json";
+import diagram2 from "@/assets/swift/image2.jpeg.asset.json";
+import diagram3 from "@/assets/swift/image3.png.asset.json";
+import diagram4 from "@/assets/swift/image4.png.asset.json";
+import diagram5 from "@/assets/swift/image5.png.asset.json";
+import diagram6 from "@/assets/swift/image6.png.asset.json";
+import diagram7 from "@/assets/swift/image7.png.asset.json";
+import diagram8 from "@/assets/swift/image8.png.asset.json";
+import diagram9 from "@/assets/swift/image9.png.asset.json";
+import diagram10 from "@/assets/swift/image10.jpeg.asset.json";
+import diagram11 from "@/assets/swift/image11.gif.asset.json";
+import diagram12 from "@/assets/swift/image12.gif.asset.json";
+import diagram13 from "@/assets/swift/image13.gif.asset.json";
+import diagram14 from "@/assets/swift/image14.gif.asset.json";
+import diagram15 from "@/assets/swift/image15.png.asset.json";
+import diagram16 from "@/assets/swift/image16.png.asset.json";
+import diagram17 from "@/assets/swift/image17.png.asset.json";
+import diagram18 from "@/assets/swift/image18.png.asset.json";
+import diagram19 from "@/assets/swift/image19.png.asset.json";
+import diagram20 from "@/assets/swift/image20.png.asset.json";
+import diagram21 from "@/assets/swift/image21.png.asset.json";
+
+// Keep original figures unchanged, alongside the editable mathematics and review notes.
+const diagrams = {
+  1: { asset: diagram1, width: 67, height: 28, alt: "Original ion-trap geometry relation" },
+  2: { asset: diagram2, width: 206, height: 206, alt: "Complex plane showing the point 4 \u2212 2i" },
+  3: { asset: diagram3, width: 332, height: 332, alt: "Polar representation of 3 + 4i with magnitude 5 and angle 0.927 radians" },
+  4: { asset: diagram4, width: 505, height: 127, alt: "Annotated Taylor series expansion of the exponential function" },
+  5: { asset: diagram5, width: 268, height: 220, alt: "Euler\u2019s formula at 1.1 radians: 0.45 + 0.89i" },
+  6: { asset: diagram6, width: 268, height: 220, alt: "Complex exponential points at different angles" },
+  7: { asset: diagram7, width: 241, height: 246, alt: "Euler\u2019s formula on the unit circle with sine and cosine projections" },
+  8: { asset: diagram8, width: 333, height: 307, alt: "Two sine waves and their combined waveform" },
+  9: { asset: diagram9, width: 753, height: 265, alt: "Original forward Fourier transform integral" },
+  10: { asset: diagram10, width: 691, height: 444, alt: "Sinc functions illustrating finite-window spectral broadening" },
+  11: { asset: diagram11, width: 397, height: 256, alt: "Inverse Fourier transform in ordinary and angular frequency notation" },
+  12: { asset: diagram12, width: 71, height: 42, alt: "Original sampling interval equation" },
+  13: { asset: diagram13, width: 141, height: 42, alt: "Original frequency-bin spacing equation" },
+  14: { asset: diagram14, width: 320, height: 45, alt: "Original discrete Fourier transform equation" },
+  15: { asset: diagram15, width: 129, height: 58, alt: "Original pseudopotential well-depth expression; see author-review note" },
+  16: { asset: diagram16, width: 129, height: 58, alt: "Original ion-capacity expression; see author-review note" },
+  17: { asset: diagram17, width: 286, height: 94, alt: "Original low-q secular-frequency expression" },
+  18: { asset: diagram18, width: 126, height: 58, alt: "Original Mathieu q parameter equation" },
+  19: { asset: diagram19, width: 199, height: 94, alt: "Original low-q approximation for the Mathieu characteristic exponent" },
+  20: { asset: diagram20, width: 180, height: 94, alt: "Original low-q secular-frequency equation" },
+  21: { asset: diagram21, width: 778, height: 468, alt: "Hypothetical SWIFT excitation spectrum with a notch at 108.030 kHz" },
+} as const;
+
+function Diagram({ number }: { number: keyof typeof diagrams }) {
+  const diagram = diagrams[number];
+  // Absolute Lovable-hosted URLs also work when this static site runs on GitHub Pages.
+  const url = new URL(diagram.asset.url, "https://ms-tools-library.lovable.app").href;
+  return (
+    <figure className="my-6 max-w-full">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="inline-block max-w-full" aria-label={`Open original illustration: ${diagram.alt}`}>
+        <img src={url} alt={diagram.alt} width={diagram.width} height={diagram.height}
+          loading={number === 2 ? "eager" : "lazy"} fetchPriority={number === 2 ? "high" : "auto"}
+          className="block h-auto max-w-full rounded-sm" />
+      </a>
+      <figcaption className="mt-2 text-sm text-muted-foreground">{diagram.alt}</figcaption>
+    </figure>
+  );
+}
+
+// Edit the prose and equations directly here.
 export function SwiftArticle() {
   return (
     <div className="min-w-0">
-      <p className="text-sm text-muted-foreground">By Thomas Jacobs · SWIFT article · Text and equations only</p>
+      <p className="text-sm text-muted-foreground">By Thomas Jacobs · SWIFT article</p>
         <p className="mt-4 leading-relaxed">{"This is a topic I have wanted to tackle for a while. Whether it is due to other more urgent priorities or the fear of the challenge in understanding it, I have constantly been putting it off for months. It seemingly drops position on the to-do list, whilst I tackle other branches of mass spectrometry physics. But not today."}</p>
       <Section title="Overview">
         <p>{"Ion traps are incredible devices that function both as an ion store in which gaseous ions can be confined for a period of time and as a mass spectrometer of large mass range, variable mass resolution and high sensitivity. In order to measure ions we need to selectively excite, isolate or eject them by applying a tailored broadband electrical waveform. This is where the Stored Waveform Inverse Fourier Transform (SWIFT) technique comes in."}</p>
@@ -21,12 +84,14 @@ export function SwiftArticle() {
         <p>{"Here "}<TeX>{"a"}</TeX>{" and "}<TeX>{"b"}</TeX>{" are real numbers: "}<TeX>{"a"}</TeX>{" is the real part and "}<TeX>{"b"}</TeX>{" is the coefficient of the imaginary part."}</p>
         <p>{"Examples 2.50, 5 + 5i, 15.8i, πi"}</p>
         <p>{"A complex number can have real part equal to 0 like in the above example 15.8i, or the imaginary part equal to 0 like for 2.50."}</p>
+        <Diagram number={2} />
         <p>{"The complex plane displays real numbers on the x-axis and imaginary numbers on the y-axis. A complex number can be shown as a point. Typically we use the formula"}</p>
         <TeX block>{"z=a+bi"}</TeX>
         <p><TeX>{"z^*"}</TeX>{" is the complex conjugate of "}<TeX>{"z"}</TeX>{", so for "}<TeX>{"z=a+bi"}</TeX>{", "}<TeX>{"z^*=a-bi"}</TeX>{"."}</p>
       </Section>
       <Section title="What’s the point of all of this?">
         <p>{"Imaginary numbers make it possible to solve equations with no real answers and give us a clean way to model rotations, waves and cycles. For example, you can convert "}<TeX>{"3+4i"}</TeX>{" from Cartesian coordinates to its polar form."}</p>
+        <Diagram number={3} />
         <p>{"The magnitude of z, which is a measure of the size / scale of something is equal to."}</p>
         <TeX block>{"|z|=\\sqrt{a^2+b^2}"}</TeX>
         <p>{"The angle of z is called "}<TeX>{"\\arg(z)"}</TeX>{". For this first-quadrant example, "}<TeX>{"\\arg(z)=\\tan^{-1}(b/a)"}</TeX>{"; in general we use "}<TeX>{"\\operatorname{atan2}(b,a)"}</TeX>{" to choose the correct quadrant."}</p>
@@ -115,6 +180,7 @@ export function SwiftArticle() {
         <p>{"As the series continues and the number tends to infinity, you get the constant e."}</p>
         <p>{"A Taylor series is an expansion of a function into an infinite sum of terms, where each term’s exponent is larger and larger like this."}</p>
         <TeX block>{"e^x=\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}=1+x+\\frac{x^2}{2!}+\\frac{x^3}{3!}+\\cdots"}</TeX>
+        <Diagram number={4} />
         <p>{"! is the factorial function i.e. 3! = 1 x 2 x 3, another example 4! = 1 x 2 x 3 x 4…"}</p>
         <p>{"If we expand this function with x = 2"}</p>
         <div className="max-w-full overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><caption className="sr-only">{"Taylor series at x = 2"}</caption>
@@ -168,8 +234,11 @@ export function SwiftArticle() {
         <TeX block>{"e^{ix}=\\cos x+i\\sin x"}</TeX>
         <TeX block>{"e^{1.1i}=\\cos(1.1)+i\\sin(1.1)"}</TeX>
         <TeX block>{"e^{1.1i}\\approx0.45+0.89i"}</TeX>
+        <Diagram number={5} />
         <p>{"We can also plot other points on the complex plane."}</p>
+        <Diagram number={6} />
         <p>{"Plotting Euler’s formula for different angles produces a circle."}</p>
+        <Diagram number={7} />
         <p>{"When we include a radius r, we can turn any point (such as "}<TeX>{"3+4i"}</TeX>{") into "}<TeX>{"re^{ix}"}</TeX>{"."}</p>
         <TeX block>{"r=\\sqrt{3^2+4^2}=\\sqrt{9+16}=5"}</TeX>
         <TeX block>{"x=\\tan^{-1}(4/3)\\approx0.927"}</TeX>
@@ -178,7 +247,7 @@ export function SwiftArticle() {
         <TeX block>{"e^{i\\pi}=-1+i\\times0"}</TeX>
         <TeX block>{"e^{i\\pi}=-1"}</TeX>
         <p>{"This gives us the famous Euler identity, "}<TeX>{"e^{i\\pi}+1=0"}</TeX>{"."}</p>
-        <p>{"Please note that the graphs and plots in my original document are thanks to mathsisfun.com. It has helped massively with my understanding of how these functions work and fit together. The diagrams are omitted from this text-only version."}</p>
+        <p>{"Please note that the graphs and plots in my original document are thanks to mathsisfun.com. It has helped massively with my understanding of how these functions work and fit together."}</p>
       </Section>
       <Section title="Superposition of waves">
         <p>{"When waves on the beach meet, they can be either be constructive or destructive. Constructive meaning that their amplitudes add together forming a new wave "}{"with that larger amplitude. Or destructive meaning the waves are out of phase and the new wave amplitude is one minus the other."}</p>
@@ -194,6 +263,7 @@ export function SwiftArticle() {
       <Section title="Fourier series and forward Fourier transform">
         <p>{"Again"}{","}{" I return to the YouTube channel (Ali the Dazzling) he has a great video on Fourier transform mathematics"}{", how it works and why it is so useful."}{" Additionally, mathsisfun.com has a section on Fourier series"}{" I hope I do it justice in this explanation."}</p>
         <p>{"Above I talked briefly about what happens when waves come together. But the resulting wave can look very different from the initial two waves that made it. Especially if the waves differ massively in frequency. Frequency is how many times the wave oscillates per second. "}</p>
+        <Diagram number={8} />
         <p>{"The first wave could be described as "}<TeX>{"\\sin(x)"}</TeX>{" and the second wave as "}<TeX>{"\\sin(3x)/3"}</TeX>{". Combined they equal "}<TeX>{"\\sin(x)+\\sin(3x)/3"}</TeX>{". This can be pushed further: adding the odd harmonics "}<TeX>{"\\sin(5x)/5+\\sin(7x)/7+\\cdots+\\sin(199x)/199"}</TeX>{" approximates a square wave. In fact, different combinations give us different waveforms, which you can explore with the Fourier series grapher."}</p>
         <div className="max-w-full overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><caption className="sr-only">{"Fourier wave series"}</caption>
           <thead><tr>
@@ -224,6 +294,7 @@ export function SwiftArticle() {
           </tbody></table></div>
         <p>{"So what is Fourier transform and how does it help us?"}</p>
         <TeX block>{"H(\\omega)=\\int_{-\\infty}^{\\infty}h(t)e^{-i\\omega t}\\,dt"}</TeX>
+        <Diagram number={9} />
         <p>{"Depending on whether mathematicians or engineers are using this notation, i may be replaced with j to avoid confusion with current. The signal might also be named f or h."}</p>
         <TeX block>{"h(t)=\\cos(5t)"}</TeX>
         <p>{"If we want the Fourier transform, we put our function into the place of h(t)."}</p>
@@ -233,12 +304,14 @@ export function SwiftArticle() {
         <TeX block>{"H(\\omega)=\\frac12\\int_{-\\infty}^{\\infty}(e^{i5t}+e^{-i5t})e^{-i\\omega t}\\,dt"}</TeX>
         <TeX block>{"H(\\omega)=\\frac12\\int_{-\\infty}^{\\infty}\\left(e^{i(5-\\omega)t}+e^{-i(5+\\omega)t}\\right)\\,dt"}</TeX>
         <p>{"When we integrate a complex exponential over all time, "}<TeX>{"\\int_{-\\infty}^{\\infty}e^{iat}\\,dt=2\\pi\\delta(a)"}</TeX>{", understood in the distributional sense. Delta represents an ideal impulse, not an ordinary finite-height spike. For this cosine, "}<TeX>{"H(\\omega)=\\pi[\\delta(\\omega-5)+\\delta(\\omega+5)]"}</TeX>{". With a finite observation window, the spectral peaks have sinc-like broadening. So when thinking about FT-ICR, a longer transient narrows the peaks and improves our ability to distinguish nearby frequencies."}</p>
+        <Diagram number={10} />
         <p>{"So a larger integral range could be thought of as greater accuracy. Note this explanation isn’t complete, it’s a high level overview."}</p>
       </Section>
       <Section title="Inverse Fourier transform">
         <p><a className="text-primary underline" href="https://www.youtube.com/watch?v=N8RV6WT4sTY">{"Inverse Fourier transform video"}</a></p>
         <p>{"The inverse Fourier transform rebuilds an original signal or function from its frequency ingredients."}{" It goes from the frequency domain to the time domain."}</p>
         <TeX block>{"g(t)=\\int_{-\\infty}^{\\infty}G(f)e^{i2\\pi ft}\\,df=\\frac1{2\\pi}\\int_{-\\infty}^{\\infty}G(\\omega)e^{i\\omega t}\\,d\\omega"}</TeX>
+        <Diagram number={11} />
         <p>{"The inverse transform rebuilds the signal from its frequency components. Note "}<TeX>{"\\omega=2\\pi f"}</TeX>{". The exponent is positive rather than negative, and the "}<TeX>{"1/(2\\pi)"}</TeX>{" factor appears when using angular frequency."}</p>
       </Section>
       <Section title="Discrete and fast Fourier transforms (DFT/FFT)">
@@ -246,6 +319,7 @@ export function SwiftArticle() {
         <p>{"The discrete Fourier transform converts the time or spatial domain into the frequency domain."}</p>
         <p>{"The DFT of a time based signal with N samples produces a frequency range representation with also N values. "}{"As a computer cannot record a truly continuous signal and instead measure the voltage at discrete interval you get the below equation."}{" "}{"If the signal is sampled with a sampling rate of f, the time interval between the samples at "}{"Δt"}{":"}</p>
         <TeX block>{"\\Delta t=\\frac1{f_s}"}</TeX>
+        <Diagram number={12} />
         <p>{"N is the total number of samples, "}<TeX>{"x_i"}</TeX>{" is the voltage at sample i, and i is the sample index. If we have a 1,000 Hz sinusoidal signal and sample it at 8,000 Hz, "}<TeX>{"1/8000"}</TeX>{" s is 125 µs, so the computer records the voltage every 125 microseconds. If we make this into a table:"}</p>
         <div className="max-w-full overflow-x-auto"><table className="w-full border-collapse text-left text-sm"><caption className="sr-only">{"Eight voltage samples"}</caption>
           <thead><tr>
@@ -297,11 +371,13 @@ export function SwiftArticle() {
         <p>{"These are the 8 voltage values that we would feed into the Fourier transform algorithm. At a fixed recording duration, a lower sampling rate gives fewer samples and a lower Nyquist frequency, but does not by itself change the frequency-bin spacing. Frequency-bin spacing depends on the recording duration."}</p>
         <p>{"The result (X"}<sub>{"k"}</sub>{", 0 ≤ k ≤ N–1) is the frequency range representation of x"}<sub>{"i"}</sub>{". Analogous to the time interval Δt between the samples of x in the time domain, a frequency interval of Δf is produced between the components of X in the frequency domain"}</p>
         <TeX block>{"\\Delta f=\\frac{f_s}{N}=\\frac1{N\\Delta t}"}</TeX>
+        <Diagram number={13} />
         <p><TeX>{"\\Delta f"}</TeX>{" is the frequency-bin spacing. To decrease it, increase the number of samples N at constant "}<TeX>{"f_s"}</TeX>{", or decrease "}<TeX>{"f_s"}</TeX>{" at constant N while still satisfying the sampling requirement. Either way, the recording duration "}<TeX>{"N/f_s"}</TeX>{" increases. Actual peak resolution also depends on the window and the signal."}</p>
         <p>{"N samples of the input signal give N complex frequency-domain values. Even for real input, "}<TeX>{"X_k"}</TeX>{" is generally complex. Amplitude and phase can also describe these frequency components."}</p>
         <p>{"This is important when designing SWIFT waveforms. Longer excitation waveforms generally allow finer frequency selectivity, which can help distinguish ions with similar secular frequencies. There is also another relationship called the Nyquist–Shannon sampling theorem. For conventional baseband sampling, the sampling rate must exceed twice the highest frequency you want to represent unambiguously. So to represent a 300 kHz excitation frequency, we would require a sampling frequency greater than 600 kHz."}</p>
         <p>{"If the N samples are x"}<sub>{"i"}</sub><sup>{" "}</sup>{"with "}{"0 ≤ i ≤ N–1, the DFT is calculated with the following formula:"}</p>
         <TeX block>{"X_k=\\sum_{i=0}^{N-1}x_i e^{-j2\\pi ki/N},\\qquad k=0,1,\\ldots,N-1"}</TeX>
+        <Diagram number={14} />
         <p>{"What do each of the symbols stand for?"}</p>
         <p>{"Xk – Complex output for frequency bin k"}</p>
         <p>{"N is the total number of samples; i is the time-domain sample index; "}<TeX>{"x_i"}</TeX>{" is the voltage at sample i; j is the imaginary unit; and k is the frequency-domain bin index. The exponential is the complex reference oscillation."}</p>
@@ -509,14 +585,18 @@ export function SwiftArticle() {
       <Section title="Pseudopotential well depth">
         <p>{"One bit of theory about ion traps I haven’t mentioned is the pseudopotential well depths. Pseudopotential well is defined by this equation."}</p>
         <TeX block>{"D_z=\\frac{eV^2}{4m r_0^2\\omega^2}"}</TeX>
+        <Diagram number={15} />
         <p className="border-l-2 border-primary pl-4 text-sm text-muted-foreground">{"Author review: this source expression uses a voltage-equivalent well depth convention. An energy must have units of joules (or eV), and the geometry, RF amplitude and angular-frequency conventions need to be specified before using it quantitatively."}</p>
         <p>{"The overall dimensions of the ion trap are defined as the radius of the trap is related to its length by "}</p>
         <TeX block>{"r_0^2=2z_0^2"}</TeX>
+        <Diagram number={1} />
         <p>{"At fixed RF amplitude and frequency, reducing the characteristic trap dimensions increases the pseudopotential depth. This does not by itself guarantee higher mass resolution. Miniaturisation also introduces trade-offs, including space-charge effects."}</p>
         <TeX block>{"N_{\\max}=\\frac{3\\varepsilon_0 V^2}{4m r_0^2\\omega^2}"}</TeX>
+        <Diagram number={16} />
         <p className="border-l-2 border-primary pl-4 text-sm text-muted-foreground">{"Author review: the supplied Nmax expression is retained for reference but is not dimensionally a dimensionless ion count as written. Please provide the original source and trapping assumptions before treating it as a capacity formula."}</p>
         <p>{"As the ion trap size is reduced, the number of ions stored in that trap is generally reduced. My source notes give illustrative capacities of "}<TeX>{"10^6"}</TeX>{"–"}<TeX>{"10^7"}</TeX>{" ions for a 1 cm trap and roughly "}<TeX>{"10^5"}</TeX>{" ions for a 1 mm trap; these need a citation and are not universal limits. Just an interesting side note, some engineers address this problem with arrays of multiple ion traps."}</p>
         <TeX block>{"f_{\\mathrm{sec}}\\approx\\frac{QV_{\\mathrm{RF}}}{2\\sqrt2\\,\\pi^2 m r_0^2f_{\\mathrm{RF}}}"}</TeX>
+        <Diagram number={17} />
         <p className="border-l-2 border-primary pl-4 text-sm text-muted-foreground">{"This frequency expression uses the same q = 4QV/(m r₀²Ω²) convention as the worked example below. The numerical prefactor depends on electrode geometry and the definition of the applied voltage."}</p>
         <p>{"Under trapping conditions lower m/z ions generally have higher radial secular frequencies than higher m/z ions within the same first region RF only trap."}</p>
       </Section>
@@ -560,12 +640,15 @@ export function SwiftArticle() {
         <p>{"RF angular frequency "}<TeX>{"\\Omega=2\\pi\\times10^6\\ \\mathrm{rad\\,s^{-1}}"}</TeX>{"."}</p>
         <p>{"Putting these numbers into the Mathieu parameter equation"}</p>
         <TeX block>{"q=\\frac{4eV}{m r_0^2\\Omega^2}"}</TeX>
+        <Diagram number={18} />
         <TeX block>{"|q|=\\frac{4(1.602176634\\times10^{-19})(88.38)}{(180\\times1.66053906660\\times10^{-27})(0.004)^2(2\\pi\\times10^6)^2}\\approx0.300"}</TeX>
         <p>{"|q| ~ 0.3"}</p>
         <p>{"If we assume there is no DC voltage, then a is 0."}</p>
         <TeX block>{"\\beta\\approx\\sqrt{a+q^2/2}"}</TeX>
+        <Diagram number={19} />
         <p>{"So "}<TeX>{"\\beta\\approx0.3/\\sqrt2=0.21213"}</TeX>{"."}</p>
         <TeX block>{"f_{\\mathrm{sec}}\\approx\\frac{|q|f_{\\mathrm{RF}}}{2\\sqrt2}"}</TeX>
+        <Diagram number={20} />
         <p>{"Plugging in |q| and the RF frequency gives fsec ≈ 106.066 kHz. A more accurate numerical solution of the Mathieu equation gives fsec ≈ 108.030 kHz. Though this looks like a minor difference, 1,964 Hz is a problem if we care about unit-mass resolution."}</p>
         <p>{"Instead the Runge-Kutta integration is used and avoids relying on the low-q approximation. I won’t go into this as it’s still understandable how we got our frequency."}</p>
         <p className="border-l-2 border-primary pl-4 text-sm text-muted-foreground">{"For this example, q is defined using the stated quadrupole convention. Applying it to a three-dimensional QIT requires the appropriate radial/axial parameters and voltage definitions; those are not interchangeable with a linear trap."}</p>
@@ -613,6 +696,7 @@ export function SwiftArticle() {
           </tbody></table></div>
         <p>{"The difference in secular frequency between adjacent nominal masses near m/z 180 is approximately 623 Hz per unit of m/z. A notch of around 700 Hz is an illustrative choice for protecting singly charged ions under these trapping conditions; the nominal ±0.5 m/z boundaries span about 623 Hz. Finite-duration excitation and the ion response determine the practical isolation profile."}</p>
         <p>{"In the original document, the illustrative magnitude spectrum is zero below 60 kHz, zero within 350 Hz of 108.030 kHz, one elsewhere in the 60–220 kHz band, and zero above 220 kHz. This is a hypothetical design spectrum, not a measured result."}</p>
+        <Diagram number={21} />
       </Section>
       <Section title="Phase modulation">
         <p>{"We also need to define the phase. Why is this necessary?"}</p>
