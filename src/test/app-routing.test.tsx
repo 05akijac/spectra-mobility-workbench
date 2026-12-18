@@ -1,6 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// Routing tests do not need the font stylesheet URL resolved from linked packages.
+vi.mock("katex/dist/katex.min.css?url", () => ({ default: "" }));
 
 import { routeTree } from "@/routeTree.gen";
 
